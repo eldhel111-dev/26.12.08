@@ -13,6 +13,6 @@ export type Menu = {
 
 // 장바구니
 export type CartItem = {
-    meny: Menu;
+    menu: Menu;
     quantity: number;
 };

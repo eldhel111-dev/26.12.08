@@ -1,14 +1,18 @@
 // 메뉴 카드 컴포넌트 (Component)
 import type { Menu } from "./types";
 
+
 // 이컴포넌트가 받는  props 정의
 type Props = {
     // 메뉴 정보
     menu: Menu;
-}
+    // 담기 버튼 클릭하면 APP에게 알릴함수
+    onAdd: (menu: Menu) => void;
+
+};
 
 
-export default function MemuCard({ menu }: Props) {
+export default function MemuCard({ menu, onAdd }: Props) {
     // 화면에 표시할 메뉴 이름 변수
 
     // 카드 디자인 JSX(Javascript XML) 문법을 사용할 수 있는 tsx확장자 일대 사용할수 있다
@@ -19,10 +23,13 @@ export default function MemuCard({ menu }: Props) {
         {/* 메뉴 이름은 {name} 변수로 출력 */}
         <h2 className="text-xl font-bold">{menu.name}</h2>
         <p className="mt-2 text-stone-500">{menu.price.toLocaleString()}원</p>
-        {/* 장바구니 담기 버튼 */}
-        <button className="mt-4 w-full rounded-xl bg-stone-900 p-3 font-semibold text-white hover:bg-stone-700">
+        {/*담기 버튼을 클릭하면 onAdd 함수를 호출 (파레메터는 메뉴정보) */}
+        <button className="mt-4 w-full rouded-xl bg-stone-900 p-3 font-semibold text-white hover:bg-stone-700"
+            onClick={() => onAdd(menu)}>
             담기
         </button>
-    </article>
+    </article >
     );
 }
+
+//Math.max
