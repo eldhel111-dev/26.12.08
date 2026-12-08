@@ -1,4 +1,29 @@
-import MemuCard from "./assets/MenuCard";
+// // 컴포넌트 : 반복되는 로직, 재사용 가능한 용도 (대문자로 시작)
+// function Menu() {
+//   return (
+//     <div>
+//       <h2>아메리카노</h2>
+//       <p>3000원</p>
+//     </div>
+//   )
+// }
+
+
+// // App 컴포넌트
+// export default function App() {
+//   return (
+//     <div>
+//       <Menu />
+//       <Menu />
+//       <Menu />
+//     </div>
+//   );
+// }
+// 메뉴 데이터 가져오기
+import { menus } from "./data";
+
+// 메뉴 카드 컴포넌트
+import MemuCard from "./MenuCard";
 
 function App() {
   return (
@@ -18,7 +43,15 @@ function App() {
           {/* 메뉴 카드 목록: 작은 화면 1열, sm(640px~) 2열 */}
           <section className="grid gap-4 sm:grid-cols-2">
             {/* 메뉴 카드 1장 */}
-            <MemuCard />
+            {menus.map((menu) => (
+              <MemuCard key={menu.id} menu={menu} />
+            ))}
+            {/*
+            <MenuCard key=1 menu=menu1 />
+            <MenuCard key=2 menu=menu2 />
+            <MenuCard key=3 menu=menu3 />
+            */}
+
           </section>
         </div>
 
