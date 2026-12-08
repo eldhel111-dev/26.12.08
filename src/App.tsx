@@ -48,6 +48,7 @@
 //       <Menu />
 //       <Menu />
 //       <Menu />
+
 //     </div>
 //   );
 // }
@@ -78,13 +79,17 @@ function App() {
       if (exists) {
         return prev.map((item) => item.menu.id === menu.id
           ? { ...item, quantity: item.quantity + 1 }
-          : item);
+          : item,
+        );
       }
       // 처음 담은 메뉴
       return [...prev, { menu, quantity: 1 }]
     });
     return
   }
+
+  // 합계 금액 계산
+  const total = cart.reduce((sum, item) => sum + item.menu.price * item.quantity, 0,)
 
   return (
     <div className="min-h-screen bg-stone-100 text-stone-800">
@@ -104,10 +109,10 @@ function App() {
           <section className="grid gap-4 sm:grid-cols-2">
             {/* 메뉴 카드 1장 */}
             {menus.map((menu) => (
-              <MemuCard key={menu.id} menu={menu} />
+              <MemuCard key={menu.id} menu={menu} onAdd={addMenu} />
             ))}
             {/*
-            <MenuCard key=1 menu=menu1 />
+            <MenuCard key=1 me7nu=menu1 />
             <MenuCard key=2 menu=menu2 />
             <MenuCard key=3 menu=menu3 />
             */}
@@ -118,8 +123,16 @@ function App() {
         {/* 오른쪽 1칸: 장바구니 */}
         <aside className="h-fit rounded-2xl bg-white p-5 shadow-sm">
           <h2 className="text-lg font-bold">장바구니</h2>
-          {/* 빈 장바구니 안내 */}
-          <p className="mt-2 text-stone-500">메뉴를 담아 보세요.</p>
+
+          {/* 비어있을 경우 안내 문구 */}
+          {cart.length === 0 && <p>장바구나가 비어있습니다</p>}
+
+          {cart.map((item) => (
+            <p key={item.menu.id}>
+              {item.menu.name} x {item.quantity}
+            </p>
+          ))}
+          <p className="mt-2 font-bold pt-4 border-t">합계: {total.toLocaleString()}원</p>
         </aside>
       </main>
     </div>
