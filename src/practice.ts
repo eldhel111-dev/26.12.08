@@ -48,3 +48,6 @@ console.log(labels);
 // reduce 문법
 
 const scores = [10, 20, 30];
+
+const scoerSum = scores.reduce((sum, score) => sum + scores, 0)
+
